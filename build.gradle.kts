@@ -2,6 +2,7 @@ import org.gradle.api.attributes.java.TargetJvmVersion
 
 plugins {
     java
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 configurations.configureEach {
@@ -25,6 +26,18 @@ dependencies {
     compileOnly("org.incendo:cloud-core:2.0.0")
     compileOnly("com.github.g4vrk:FunctionalActions:2.2.0")
     compileOnly("com.github.g4vrk.TextSerializer:legacy:1.1.0")
+}
+
+spotless {
+    lineEndings = com.diffplug.spotless.LineEnding.UNIX
+
+    java {
+        endWithNewline()
+        leadingTabsToSpaces(4)
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        targetExclude("build/generated/**")
+    }
 }
 
 tasks {
