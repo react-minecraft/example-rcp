@@ -19,6 +19,8 @@ public final class SnapDetector {
 
     public static final float SNAP_DEGREES = 40.0F;
     private static final int WINDOW = 20;
+    private static final double FULL_SNAP_COUNT = 5.0D;
+    private static final double SNAP_THRESHOLD = 0.8D;
 
     private final Map<UUID, Window> windows = new ConcurrentHashMap<>();
     private final ReentrantReadWriteLock resetLock = new ReentrantReadWriteLock();
@@ -32,6 +34,7 @@ public final class SnapDetector {
             final float @NotNull [] sample
     ) {
 
+        final double probability;
         resetLock.readLock().lock();
         try {
             final Window window = windows.computeIfAbsent(player.uniqueId(), ignored -> new Window());
@@ -42,14 +45,14 @@ public final class SnapDetector {
                 if (++window.seen < WINDOW) {
                     return;
                 }
-                final double probability = Math.min(1.0D, window.snaps / 5.0D);
+                probability = Math.min(1.0D, window.snaps / FULL_SNAP_COUNT);
                 window.seen = 0;
                 window.snaps = 0;
-                environment.fire(player, new InferenceResult("example/snap", "Example Snap", probability, 0.8D, false));
             }
         } finally {
             resetLock.readLock().unlock();
         }
+        environment.fire(player, new InferenceResult("example/snap", "Example Snap", probability, SNAP_THRESHOLD, false));
 
     }
 

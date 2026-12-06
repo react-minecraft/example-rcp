@@ -7,6 +7,7 @@ import net.kyori.adventure.audience.Audience;
 import com.g4vrk.react.api.platform.sender.PlatformSender;
 import org.incendo.cloud.Command;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * {@code /react snap [clear]} requires {@code react.command.snap}.
@@ -19,7 +20,7 @@ final class SnapCommand {
 
     private final SnapDetector detector;
 
-    private volatile ActionSet actions;
+    private volatile @Nullable ActionSet actions;
 
     SnapCommand(final @NotNull SnapDetector detector) {
 
@@ -44,14 +45,21 @@ final class SnapCommand {
     private void clear(final @NotNull PlatformSender sender) {
 
         detector.clear();
-        actions.cleared().run(sender);
+        final ActionSet current = actions;
+        if (current != null) {
+            current.cleared().run(sender);
+        }
 
     }
 
     private void showTracking(final @NotNull PlatformSender sender) {
 
+        final ActionSet current = actions;
+        if (current == null) {
+            return;
+        }
         final String players = Integer.toString(detector.tracked());
-        actions.tracking().run(sender, text -> text.replace("{players}", players));
+        current.tracking().run(sender, text -> text.replace("{players}", players));
 
     }
 
@@ -59,9 +67,10 @@ final class SnapCommand {
      * A complete, atomically published set of command actions.
      */
     private record ActionSet(
-            ExecutableActionList<? super Audience> tracking,
-            ExecutableActionList<? super Audience> cleared
+            @NotNull ExecutableActionList<? super Audience> tracking,
+            @NotNull ExecutableActionList<? super Audience> cleared
     ) {
+
     }
 
 }

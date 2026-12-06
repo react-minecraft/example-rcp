@@ -3,7 +3,6 @@ package com.example.rcp;
 import com.g4vrk.react.api.rcp.environment.RCPEnvironment;
 import com.g4vrk.react.api.rcp.event.RCPPlayerListener;
 import com.g4vrk.react.api.rcp.player.RCPPlayer;
-import com.g4vrk.react.api.rcp.player.RotationSample;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -42,6 +41,13 @@ final class SnapListener implements RCPPlayerListener {
 
     @Override
     public void onReset(final @NotNull UUID player) {
+
+        detector.forget(player);
+
+    }
+
+    @Override
+    public void onQuit(final @NotNull UUID player) {
 
         detector.forget(player);
 

@@ -22,12 +22,17 @@ public record ExampleActionConfig(String status, List<String> tracking, List<Str
     ) throws ConfigurateException {
 
         final String language = "en".equalsIgnoreCase(System.getProperty("user.language")) ? "en" : "ru";
-        return ConfigFile.builder(ExampleActionConfig.class)
+        final ExampleActionConfig loaded = ConfigFile.builder(ExampleActionConfig.class)
                 .path(directory.resolve("actions.yml"))
                 .defaults(ExampleActionConfig.class.getClassLoader(), language + "/actions.yml")
                 .logger(logger)
                 .build()
                 .load();
+        return new ExampleActionConfig(
+                loaded.status() == null ? "" : loaded.status(),
+                loaded.tracking() == null ? List.of() : List.copyOf(loaded.tracking()),
+                loaded.cleared() == null ? List.of() : List.copyOf(loaded.cleared())
+        );
 
     }
 
