@@ -54,3 +54,6 @@ lib/
 .env
 .env.*
 !.env.example
+
+# IDE output
+bin/
