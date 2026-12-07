@@ -70,7 +70,7 @@
 
 > [!IMPORTANT]
 > RCP собирается только против `react-api` и грузится, пока совпадает `api-version`. Версия api задаётся в
-> `gradle.properties` в ключе `reactApiVersion`: коммит или ветка плагина на JitPack.
+> `gradle.properties` в ключе `reactAPIVersion`: коммит или ветка плагина на JitPack.
 
 ```kotlin
 repositories {
