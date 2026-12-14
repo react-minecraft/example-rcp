@@ -23,7 +23,7 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:1.18.2-R0.1-SNAPSHOT")
 
     compileOnly("org.spongepowered:configurate-yaml:4.2.0")
-    compileOnly("org.incendo:cloud-core:2.0.0")
+    compileOnly("org.incendo:cloud-core:2.1.0")
     compileOnly("com.github.g4vrk:FunctionalActions:2.2.0")
     compileOnly("com.github.g4vrk.TextSerializer:legacy:1.1.0")
 }
