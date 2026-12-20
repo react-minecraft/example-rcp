@@ -20,7 +20,7 @@ repositories {
 dependencies {
     compileOnly("com.github.g4vrk.Schedula:common:2.0.1")
     compileOnly("com.github.react-minecraft.plugin:react-api:${property("reactAPIVersion")}")
-    compileOnly("io.papermc.paper:paper-api:1.18.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.277-stable")
 
     compileOnly("org.spongepowered:configurate-yaml:4.2.0")
     compileOnly("org.incendo:cloud-core:2.1.0")
